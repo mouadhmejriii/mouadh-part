@@ -129,3 +129,26 @@
   padding-top: var(--space-5);
   border-top: 1px solid var(--color-border);
 }
+
+@media (max-width: 767px) {
+  .details__poster {
+    max-width: 260px;
+  }
+
+  .details__info {
+    text-align: center;
+  }
+
+  .details__badges {
+    justify-content: center;
+  }
+
+  .details__facts {
+    grid-template-columns: repeat(2, 1fr);
+    text-align: left;
+  }
+
+  .details__actions .btn {
+    flex: 1 1 100%;
+  }
+}

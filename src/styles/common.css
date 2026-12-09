@@ -23,6 +23,13 @@
   gap: var(--space-3);
 }
 
+@media (max-width: 479px) {
+  .page-header__actions,
+  .page-header__actions .btn {
+    width: 100%;
+  }
+}
+
 .chip {
   display: inline-flex;
   align-items: center;

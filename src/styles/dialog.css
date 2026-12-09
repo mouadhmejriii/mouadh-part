@@ -69,3 +69,13 @@
   gap: var(--space-3);
   margin-top: var(--space-3);
 }
+
+@media (max-width: 479px) {
+  .dialog__actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog__actions .btn {
+    width: 100%;
+  }
+}
