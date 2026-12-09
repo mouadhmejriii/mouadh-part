@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import ConfirmDialog from '../components/ConfirmDialog.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
+import FavoriteButton from '../components/FavoriteButton.jsx';
 import Icon from '../components/Icon.jsx';
 import Loader from '../components/Loader.jsx';
 import Poster from '../components/Poster.jsx';
 import Rating from '../components/Rating.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import { useFavorites } from '../hooks/useFavorites.js';
 import { useFilm } from '../hooks/useFilm.js';
 import { deleteFilm } from '../services/filmService.js';
 import { formatDuree, formatNote } from '../utils/format.js';
@@ -60,6 +62,7 @@ function FilmDetails({ id }) {
 
 function FilmSheet({ film }) {
   const navigate = useNavigate();
+  const { removeFavorite } = useFavorites();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState(null);
@@ -77,6 +80,7 @@ function FilmSheet({ film }) {
     setDeleteError(null);
     try {
       await deleteFilm(film.id);
+      removeFavorite(film.id);
       navigate(ROUTES.films, {
         replace: true,
         state: { message: `« ${film.titre} » a été supprimé du catalogue.` },
@@ -135,6 +139,7 @@ function FilmSheet({ film }) {
             </dl>
 
             <div className="details__actions">
+              <FavoriteButton film={film} variant="full" />
               <Link to={modificationUrl(film.id)} className="btn btn--secondary">
                 <Icon name="edit" size={18} />
                 Modifier

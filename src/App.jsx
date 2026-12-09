@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
+import FavoritesPage from './pages/FavoritesPage.jsx';
 import FilmDetailsPage from './pages/FilmDetailsPage.jsx';
 import FilmsPage from './pages/FilmsPage.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -14,6 +15,7 @@ function App() {
         <Route path={ROUTES.accueil} element={<HomePage />} />
         <Route path={ROUTES.films} element={<FilmsPage />} />
         <Route path={ROUTES.details} element={<FilmDetailsPage />} />
+        <Route path={ROUTES.favoris} element={<FavoritesPage />} />
 
         <Route path={ROUTES.ajout} element={<IntegrationPage mode="ajout" />} />
         <Route path={ROUTES.modification} element={<IntegrationPage mode="modification" />} />
