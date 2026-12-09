@@ -1,4 +1,4 @@
-# CinéTech — Gestion de films (partie Mouadh)
+# MYfilm — Gestion de films (partie Mouadh)
 
 Application web React de gestion de films. Ce dépôt contient la partie **interface et affichage des films**, développée par **Mouadh**.
 La partie API REST, opérations CRUD, formulaires d’ajout/modification et validation est développée séparément par **Yahia**. Les deux parties seront réunies lors de l’intégration (voir [INTEGRATION.md](INTEGRATION.md)).

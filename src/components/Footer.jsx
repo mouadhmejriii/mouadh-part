@@ -6,7 +6,7 @@ function Footer() {
       <div className="container footer__inner">
         <Logo />
         <p className="footer__text">
-          © {new Date().getFullYear()} CinéTech · Projet de gestion de films · Interface développée par
+          © {new Date().getFullYear()} MYfilm · Projet de gestion de films · Interface développée par
           Mouadh
         </p>
       </div>

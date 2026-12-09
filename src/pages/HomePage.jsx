@@ -44,7 +44,7 @@ function HomePage() {
             Tous vos films, <span className="hero__highlight">au même endroit</span>.
           </h1>
           <p className="hero__text">
-            CinéTech est une application de gestion de films : découvrez le catalogue, consultez la
+            MYfilm est une application de gestion de films : découvrez le catalogue, consultez la
             fiche détaillée de chaque film et gardez vos préférés à portée de main.
           </p>
           <div className="hero__actions">
@@ -58,7 +58,7 @@ function HomePage() {
 
       <section className="container features" aria-labelledby="features-title">
         <h2 id="features-title" className="section-title">
-          Pourquoi CinéTech ?
+          Pourquoi MYfilm ?
         </h2>
         <ul className="features__grid">
           {FEATURES.map((feature) => (

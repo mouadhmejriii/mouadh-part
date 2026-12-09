@@ -185,7 +185,7 @@ navigate(ROUTES.films, { state: { message: '« Inception » a été ajouté au c
 Les favoris sont gérés uniquement côté navigateur :
 
 - contexte : `src/context/FavoritesProvider.jsx`, accès avec le hook `useFavorites()` ;
-- stockage : `localStorage`, clé `cinetech:favoris`, qui contient **seulement les identifiants** des films (ex. `["1","5"]`) ;
+- stockage : `localStorage`, clé `myfilm:favoris`, qui contient **seulement les identifiants** des films (ex. `["1","5"]`) ;
 - les informations des films sont toujours relues via `getFilms()`, donc toujours à jour ;
 - si un film n’existe plus, il est retiré automatiquement des favoris à l’ouverture de la page **Mes favoris**, et immédiatement s’il est supprimé depuis sa page de détails.
 

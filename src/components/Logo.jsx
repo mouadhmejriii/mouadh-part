@@ -3,7 +3,7 @@ import { ROUTES } from '../utils/routes.js';
 
 function Logo() {
   return (
-    <Link to={ROUTES.accueil} className="logo" aria-label="CinéTech, retour à l'accueil">
+    <Link to={ROUTES.accueil} className="logo" aria-label="MYfilm, retour à l'accueil">
       <svg className="logo__mark" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
         <rect width="64" height="64" rx="14" fill="var(--color-surface-2)" />
         <path d="M14 26h36v22a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V26z" fill="var(--color-accent)" />
@@ -16,7 +16,7 @@ function Logo() {
         <path d="M28 33l10 6-10 6z" fill="var(--color-surface-2)" />
       </svg>
       <span className="logo__text">
-        Ciné<span className="logo__accent">Tech</span>
+        MY<span className="logo__accent">film</span>
       </span>
     </Link>
   );

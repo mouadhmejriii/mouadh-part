@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FavoritesContext } from './favoritesContext.js';
 
-const STORAGE_KEY = 'cinetech:favoris';
+const STORAGE_KEY = 'myfilm:favoris';
 
 function lireFavoris() {
   try {
