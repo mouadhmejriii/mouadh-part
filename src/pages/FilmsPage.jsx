@@ -1,14 +1,17 @@
 import { useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import EmptyState from '../components/EmptyState.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import GenreFilter from '../components/GenreFilter.jsx';
+import Icon from '../components/Icon.jsx';
 import MovieGrid from '../components/MovieGrid.jsx';
+import Notice from '../components/Notice.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useFilms } from '../hooks/useFilms.js';
 import { filterFilms, getGenres } from '../utils/filterFilms.js';
+import { ROUTES } from '../utils/routes.js';
 
 function messageAucunResultat(recherche, genre) {
   if (recherche && genre) {
@@ -41,6 +44,14 @@ function FilmsPage() {
 
   function resetFilters() {
     setSearchParams({}, { replace: true });
+  }
+
+  const location = useLocation();
+  const navigate = useNavigate();
+  const flashMessage = location.state?.message;
+
+  function closeFlashMessage() {
+    navigate(location.pathname + location.search, { replace: true });
   }
 
   const genres = useMemo(() => getGenres(films), [films]);
@@ -81,7 +92,14 @@ function FilmsPage() {
 
   return (
     <div className="container page">
-      <PageHeader title="Catalogue des films" subtitle={subtitle} />
+      <PageHeader title="Catalogue des films" subtitle={subtitle}>
+        <Link to={ROUTES.ajout} className="btn btn--primary">
+          <Icon name="plus" size={18} />
+          Ajouter un film
+        </Link>
+      </PageHeader>
+
+      {flashMessage && <Notice message={flashMessage} onClose={closeFlashMessage} />}
 
       <div className="films-toolbar">
         <SearchBar value={recherche} onChange={(value) => updateParam('q', value)} />

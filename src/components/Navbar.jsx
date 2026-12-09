@@ -1,9 +1,10 @@
 import { NavLink } from 'react-router-dom';
 import Logo from './Logo.jsx';
+import { ROUTES } from '../utils/routes.js';
 
 const LINKS = [
-  { to: '/', label: 'Accueil', end: true },
-  { to: '/films', label: 'Films' },
+  { to: ROUTES.accueil, label: 'Accueil', end: true },
+  { to: ROUTES.films, label: 'Films' },
 ];
 
 function Navbar() {

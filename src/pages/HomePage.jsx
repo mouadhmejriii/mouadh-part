@@ -4,6 +4,7 @@ import Icon from '../components/Icon.jsx';
 import MovieGrid from '../components/MovieGrid.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useFilms } from '../hooks/useFilms.js';
+import { ROUTES } from '../utils/routes.js';
 import '../styles/home.css';
 
 const FEATURES = [
@@ -47,7 +48,7 @@ function HomePage() {
             fiche détaillée de chaque film et gardez vos préférés à portée de main.
           </p>
           <div className="hero__actions">
-            <Link to="/films" className="btn btn--primary btn--lg">
+            <Link to={ROUTES.films} className="btn btn--primary btn--lg">
               Découvrir les films
               <Icon name="arrow-right" size={18} />
             </Link>
@@ -77,7 +78,7 @@ function HomePage() {
           <h2 id="top-title" className="section-title">
             Les mieux notés
           </h2>
-          <Link to="/films" className="top-films__link">
+          <Link to={ROUTES.films} className="top-films__link">
             Tout voir <Icon name="arrow-right" size={16} />
           </Link>
         </div>

@@ -216,6 +216,15 @@ button {
   color: #fff;
 }
 
+.btn--danger-solid {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+.btn--danger-solid:hover {
+  background: #dc2626;
+}
+
 .btn--lg {
   min-height: 52px;
   padding: 14px 28px;

@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import Poster from './Poster.jsx';
 import Rating from './Rating.jsx';
+import { filmUrl } from '../utils/routes.js';
 
 function MovieCard({ film }) {
-  const detailsUrl = `/films/${film.id}`;
+  const detailsUrl = filmUrl(film.id);
 
   return (
     <article className="movie-card">
