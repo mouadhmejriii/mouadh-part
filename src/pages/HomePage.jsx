@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
+import ErrorMessage from '../components/ErrorMessage.jsx';
 import Icon from '../components/Icon.jsx';
+import MovieGrid from '../components/MovieGrid.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import { useFilms } from '../hooks/useFilms.js';
 import '../styles/home.css';
 
 const FEATURES = [
@@ -21,8 +24,13 @@ const FEATURES = [
   },
 ];
 
+const TOP_COUNT = 4;
+
 function HomePage() {
   useDocumentTitle('');
+  const { films, loading, error, reload } = useFilms();
+
+  const topFilms = [...films].sort((a, b) => b.note - a.note).slice(0, TOP_COUNT);
 
   return (
     <div className="home">
@@ -62,6 +70,22 @@ function HomePage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="container top-films" aria-labelledby="top-title">
+        <div className="top-films__header">
+          <h2 id="top-title" className="section-title">
+            Les mieux notés
+          </h2>
+          <Link to="/films" className="top-films__link">
+            Tout voir <Icon name="arrow-right" size={16} />
+          </Link>
+        </div>
+        {error ? (
+          <ErrorMessage title="Impossible de charger les films" error={error} onRetry={reload} />
+        ) : (
+          <MovieGrid films={topFilms} loading={loading} skeletonCount={TOP_COUNT} />
+        )}
       </section>
     </div>
   );

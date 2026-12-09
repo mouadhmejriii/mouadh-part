@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
 import '../styles/layout.css';
+import '../styles/common.css';
 
 function Layout() {
   const { pathname } = useLocation();

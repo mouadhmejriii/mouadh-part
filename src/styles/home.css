@@ -113,3 +113,30 @@
 .feature-card__text {
   color: var(--color-text-muted);
 }
+
+.top-films {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-8);
+}
+
+.top-films__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.top-films__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.top-films__link:hover {
+  text-decoration: underline;
+}
