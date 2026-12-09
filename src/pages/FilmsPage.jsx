@@ -2,12 +2,23 @@ import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import EmptyState from '../components/EmptyState.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
+import GenreFilter from '../components/GenreFilter.jsx';
 import MovieGrid from '../components/MovieGrid.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useFilms } from '../hooks/useFilms.js';
-import { filterFilms } from '../utils/filterFilms.js';
+import { filterFilms, getGenres } from '../utils/filterFilms.js';
+
+function messageAucunResultat(recherche, genre) {
+  if (recherche && genre) {
+    return `Aucun film du genre « ${genre} » ne correspond à « ${recherche} ».`;
+  }
+  if (genre) {
+    return `Aucun film du genre « ${genre} » pour le moment.`;
+  }
+  return `Aucun titre ne correspond à « ${recherche} ». Vérifiez l’orthographe ou essayez un autre titre.`;
+}
 
 function FilmsPage() {
   useDocumentTitle('Films');
@@ -15,6 +26,7 @@ function FilmsPage() {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const recherche = searchParams.get('q') ?? '';
+  const genre = searchParams.get('genre') ?? '';
 
   function updateParam(name, value) {
     setSearchParams(
@@ -31,7 +43,11 @@ function FilmsPage() {
     setSearchParams({}, { replace: true });
   }
 
-  const filmsAffiches = useMemo(() => filterFilms(films, { recherche }), [films, recherche]);
+  const genres = useMemo(() => getGenres(films), [films]);
+  const filmsAffiches = useMemo(
+    () => filterFilms(films, { recherche, genre }),
+    [films, recherche, genre],
+  );
 
   let content;
   if (error) {
@@ -49,13 +65,9 @@ function FilmsPage() {
     );
   } else if (filmsAffiches.length === 0) {
     content = (
-      <EmptyState
-        icon="search"
-        title="Aucun film trouvé"
-        text={`Aucun titre ne correspond à « ${recherche} ». Vérifiez l’orthographe ou essayez un autre titre.`}
-      >
+      <EmptyState icon="search" title="Aucun film trouvé" text={messageAucunResultat(recherche, genre)}>
         <button type="button" className="btn btn--primary" onClick={resetFilters}>
-          Effacer la recherche
+          Réinitialiser les filtres
         </button>
       </EmptyState>
     );
@@ -73,6 +85,14 @@ function FilmsPage() {
 
       <div className="films-toolbar">
         <SearchBar value={recherche} onChange={(value) => updateParam('q', value)} />
+        {!loading && !error && films.length > 0 && (
+          <GenreFilter
+            genres={genres}
+            value={genre}
+            onChange={(value) => updateParam('genre', value)}
+            total={films.length}
+          />
+        )}
       </div>
 
       <p className="sr-only" aria-live="polite">

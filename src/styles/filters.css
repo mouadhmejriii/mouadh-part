@@ -65,3 +65,59 @@
   background: var(--color-surface-2);
   color: var(--color-text);
 }
+
+.genre-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.genre-filter__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.genre-filter__chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.genre-filter__chip--active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.genre-filter__chip--active:hover {
+  color: var(--color-on-accent);
+}
+
+.genre-filter__count {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.genre-filter__chip--active .genre-filter__count {
+  background: rgba(15, 23, 42, 0.18);
+  color: var(--color-on-accent);
+}
