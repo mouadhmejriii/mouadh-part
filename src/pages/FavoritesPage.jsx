@@ -45,12 +45,13 @@ function FavoritesPage() {
     content = <MovieGrid films={favoris} />;
   }
 
+  let subtitle = `${favoris.length} film(s) dans vos favoris`;
+  if (loading) subtitle = 'Chargement…';
+  else if (error) subtitle = 'Favoris momentanément indisponibles';
+
   return (
     <div className="container page">
-      <PageHeader
-        title="Mes favoris"
-        subtitle={loading ? 'Chargement…' : `${favoris.length} film(s) dans vos favoris`}
-      />
+      <PageHeader title="Mes favoris" subtitle={subtitle} />
       {content}
     </div>
   );

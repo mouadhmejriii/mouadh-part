@@ -86,9 +86,9 @@ function FilmsPage() {
     content = <MovieGrid films={filmsAffiches} />;
   }
 
-  const subtitle = loading
-    ? 'Chargement du catalogue…'
-    : `${filmsAffiches.length} film(s) affiché(s) sur ${films.length}`;
+  let subtitle = `${filmsAffiches.length} film(s) affiché(s) sur ${films.length}`;
+  if (loading) subtitle = 'Chargement du catalogue…';
+  else if (error) subtitle = 'Catalogue momentanément indisponible';
 
   return (
     <div className="container page">
