@@ -1,7 +1,7 @@
 import Icon from './Icon.jsx';
 import '../styles/feedback.css';
 
-function ErrorMessage({ title = 'Une erreur est survenue', error, onRetry }) {
+function ErrorMessage({ title = 'Une erreur est survenue', error, onRetry, children }) {
   return (
     <div className="feedback feedback--error" role="alert">
       <span className="feedback__icon">
@@ -17,6 +17,7 @@ function ErrorMessage({ title = 'Une erreur est survenue', error, onRetry }) {
           Réessayer
         </button>
       )}
+      {children}
     </div>
   );
 }
