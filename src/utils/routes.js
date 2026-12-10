@@ -1,10 +1,10 @@
-export const ROUTES = {
+﻿export const ROUTES = {
   accueil: '/',
   films: '/films',
   details: '/films/:id',
   favoris: '/favoris',
   ajout: '/films/ajouter',
-  modification: '/films/:id/modifier',
+  modification: '/films/modifier/:id',
 };
 
 export function filmUrl(id) {
@@ -12,5 +12,5 @@ export function filmUrl(id) {
 }
 
 export function modificationUrl(id) {
-  return `/films/${id}/modifier`;
+  return `/films/modifier/${id}`;
 }
